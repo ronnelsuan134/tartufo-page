@@ -1,0 +1,556 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Private one-page website concept for Tartufo Ristorante – Greenbelt, inspired by the Oak & Smoke prototype structure."
+    />
+    <title>Tartufo Ristorante Greenbelt — Private Website Concept</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["Inter", "sans-serif"],
+              display: ["Cormorant Garamond", "serif"],
+            },
+            colors: {
+              background: "hsl(var(--background))",
+              foreground: "hsl(var(--foreground))",
+              card: "hsl(var(--card))",
+              "card-foreground": "hsl(var(--card-foreground))",
+              primary: "hsl(var(--primary))",
+              "primary-foreground": "hsl(var(--primary-foreground))",
+              secondary: "hsl(var(--secondary))",
+              "secondary-foreground": "hsl(var(--secondary-foreground))",
+              muted: "hsl(var(--muted))",
+              "muted-foreground": "hsl(var(--muted-foreground))",
+              accent: "hsl(var(--accent))",
+              "accent-foreground": "hsl(var(--accent-foreground))",
+              border: "hsl(var(--border))",
+              input: "hsl(var(--input))",
+              ring: "hsl(var(--ring))",
+            },
+            boxShadow: {
+              vino: "0 24px 90px rgba(111, 40, 40, 0.22)",
+            },
+            backgroundImage: {
+              tuscan:
+                "radial-gradient(circle at 20% 20%, rgba(145,69,50,.24), transparent 34%), radial-gradient(circle at 82% 14%, rgba(182,145,83,.16), transparent 30%)",
+            },
+          },
+        },
+      };
+    </script>
+
+    <style>
+      :root {
+        --background: 30 22% 9%;
+        --foreground: 40 38% 92%;
+        --card: 28 18% 12%;
+        --card-foreground: 40 38% 92%;
+        --primary: 1 47% 33%;
+        --primary-foreground: 42 44% 96%;
+        --secondary: 75 20% 18%;
+        --secondary-foreground: 40 35% 95%;
+        --muted: 28 12% 18%;
+        --muted-foreground: 33 11% 66%;
+        --accent: 38 43% 52%;
+        --accent-foreground: 29 25% 10%;
+        --border: 29 13% 25%;
+        --input: 29 13% 25%;
+        --ring: 38 43% 52%;
+      }
+
+      * {
+        border-color: hsl(var(--border));
+      }
+
+      body {
+        background: hsl(var(--background));
+        color: hsl(var(--foreground));
+        font-family: Inter, sans-serif;
+      }
+
+      ::selection {
+        background: rgba(145, 69, 50, 0.42);
+      }
+
+      .grain::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        opacity: 0.075;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.86' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.52'/%3E%3C/svg%3E");
+        mix-blend-mode: soft-light;
+      }
+
+      .hero-mask {
+        background:
+          linear-gradient(90deg, rgba(24, 19, 15, 0.98) 0%, rgba(24, 19, 15, 0.8) 44%, rgba(24, 19, 15, 0.24) 73%, rgba(24, 19, 15, 0.66) 100%),
+          linear-gradient(0deg, rgba(24, 19, 15, 0.94) 0%, transparent 36%);
+      }
+
+      .section-kicker {
+        letter-spacing: 0.28em;
+      }
+
+      .glass {
+        background: rgba(30, 24, 18, 0.7);
+        backdrop-filter: blur(18px);
+      }
+
+      .gold-line {
+        background: linear-gradient(90deg, transparent, rgba(182, 145, 83, 0.85), transparent);
+      }
+
+      .wordmark {
+        letter-spacing: 0.15em;
+      }
+    </style>
+  </head>
+
+  <body class="overflow-x-hidden antialiased">
+    <div class="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-background/80 backdrop-blur-xl">
+      <div class="mx-auto flex h-20 max-w-7xl items-center justify-between px-5 lg:px-8">
+        <a href="#home" class="group flex items-center gap-3" aria-label="Tartufo Ristorante home">
+          <span
+            class="grid h-11 w-11 place-items-center rounded-full border border-accent/60 bg-accent/10 font-display text-lg font-semibold text-accent transition group-hover:bg-accent group-hover:text-accent-foreground"
+            >TR</span
+          >
+          <span>
+            <span class="wordmark block font-display text-xl font-semibold leading-none">TARTUFO</span>
+            <span class="mt-1 block text-[10px] uppercase tracking-[0.26em] text-muted-foreground">Ristorante · Greenbelt</span>
+          </span>
+        </a>
+
+        <nav class="hidden items-center gap-7 text-sm text-muted-foreground md:flex" aria-label="Primary navigation">
+          <a class="transition hover:text-foreground" href="#experience">Experience</a>
+          <a class="transition hover:text-foreground" href="#menu">Menu</a>
+          <a class="transition hover:text-foreground" href="#events">Private Dining</a>
+          <a class="transition hover:text-foreground" href="#visit">Visit</a>
+        </nav>
+
+        <a
+          id="header-reserve-link"
+          href="#"
+          target="_blank"
+          rel="noreferrer"
+          class="inline-flex h-10 items-center justify-center rounded-md bg-primary px-4 text-sm font-semibold text-primary-foreground shadow-sm transition hover:-translate-y-0.5 hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+        >
+          Reserve
+        </a>
+      </div>
+    </div>
+
+    <main>
+      <section id="home" class="grain relative isolate min-h-screen overflow-hidden pt-20">
+        <img
+          src="https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=2200&q=85"
+          alt="Warm Italian restaurant dining room"
+          class="absolute inset-0 -z-20 h-full w-full object-cover"
+        />
+        <div class="hero-mask absolute inset-0 -z-10"></div>
+        <div class="absolute inset-0 -z-10 bg-tuscan"></div>
+
+        <div class="mx-auto grid min-h-[calc(100vh-5rem)] max-w-7xl items-center px-5 py-16 lg:grid-cols-[1.12fr_.88fr] lg:px-8">
+          <div class="max-w-3xl">
+            <div class="mb-6 inline-flex items-center gap-3 rounded-full border border-white/15 bg-black/20 px-4 py-2 text-xs uppercase tracking-[0.24em] text-foreground/75 backdrop-blur-md">
+              <span class="h-2 w-2 rounded-full bg-accent shadow-[0_0_18px_rgba(182,145,83,.95)]"></span>
+              Italian dining in Greenbelt 5
+            </div>
+
+            <h1 class="font-display text-6xl font-semibold leading-[0.88] tracking-[-0.04em] sm:text-7xl lg:text-[7rem]">
+              Italian tradition,
+              <span class="block text-accent">served warmly.</span>
+            </h1>
+
+            <p class="mt-7 max-w-2xl text-base leading-8 text-foreground/75 sm:text-lg">
+              Authentic Italian flavors, handcrafted pasta, artisanal pizza, cocktails, and gracious hospitality in the heart of Makati.
+            </p>
+
+            <div class="mt-9 flex flex-col gap-3 sm:flex-row">
+              <a
+                id="hero-reserve-link"
+                href="#"
+                target="_blank"
+                rel="noreferrer"
+                class="inline-flex h-12 items-center justify-center rounded-md bg-primary px-6 text-sm font-semibold text-primary-foreground shadow-vino transition hover:-translate-y-0.5 hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                Reserve a Table
+                <i data-lucide="arrow-up-right" class="ml-2 h-4 w-4"></i>
+              </a>
+              <a
+                href="#menu"
+                class="inline-flex h-12 items-center justify-center rounded-md border border-white/20 bg-black/20 px-6 text-sm font-semibold text-foreground backdrop-blur transition hover:border-white/40 hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                Explore the Menu
+              </a>
+            </div>
+
+            <div class="mt-12 flex flex-wrap gap-x-8 gap-y-4 border-t border-white/15 pt-6 text-sm text-foreground/60">
+              <span class="flex items-center gap-2"><i data-lucide="utensils" class="h-4 w-4 text-accent"></i> Italian classics</span>
+              <span class="flex items-center gap-2"><i data-lucide="wine" class="h-4 w-4 text-accent"></i> Cocktails &amp; wine</span>
+              <span class="flex items-center gap-2"><i data-lucide="sun" class="h-4 w-4 text-accent"></i> Indoor &amp; alfresco</span>
+            </div>
+          </div>
+
+          <div class="hidden justify-self-end lg:block">
+            <div class="glass w-[350px] rounded-2xl border border-white/15 p-5 shadow-2xl">
+              <div class="overflow-hidden rounded-xl border border-white/10">
+                <img
+                  src="https://images.unsplash.com/photo-1551183053-bf91a1d81141?auto=format&fit=crop&w=1000&q=85"
+                  alt="Freshly prepared Italian pasta"
+                  class="aspect-[4/5] w-full object-cover"
+                />
+              </div>
+              <div class="mt-5 flex items-start justify-between gap-5">
+                <div>
+                  <p class="text-xs uppercase tracking-[0.24em] text-accent">At the table</p>
+                  <p class="mt-2 font-display text-2xl font-semibold">Pasta, pizza &amp; Italian hospitality</p>
+                </div>
+                <span class="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-white/15 bg-white/5">
+                  <i data-lucide="chef-hat" class="h-5 w-5 text-accent"></i>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="experience" class="relative py-24 sm:py-32">
+        <div class="mx-auto grid max-w-7xl gap-12 px-5 lg:grid-cols-[.85fr_1.15fr] lg:items-center lg:px-8">
+          <div class="relative">
+            <div class="absolute -left-8 -top-8 h-40 w-40 rounded-full bg-primary/15 blur-3xl"></div>
+            <img
+              src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092?auto=format&fit=crop&w=1400&q=85"
+              alt="Warm restaurant interior and table setting"
+              class="relative aspect-[4/5] w-full rounded-2xl border border-white/10 object-cover shadow-2xl"
+            />
+            <div class="absolute -bottom-6 -right-4 max-w-[265px] rounded-xl border border-white/10 bg-card p-5 shadow-xl sm:-right-8">
+              <p class="font-display text-3xl font-semibold text-accent">Tartufo</p>
+              <p class="mt-2 text-sm leading-6 text-muted-foreground">A warm Italian identity shaped by brick, timber, marble, wine tones, and understated elegance.</p>
+            </div>
+          </div>
+
+          <div class="lg:pl-12">
+            <p class="section-kicker text-xs font-semibold uppercase text-accent">The experience</p>
+            <h2 class="mt-4 max-w-2xl font-display text-5xl font-semibold leading-none tracking-[-0.03em] sm:text-6xl">
+              Classic Italian warmth, made for modern Makati.
+            </h2>
+            <p class="mt-7 max-w-2xl text-base leading-8 text-muted-foreground sm:text-lg">
+              Tartufo brings together traditional techniques, contemporary presentation, and relaxed hospitality. The Greenbelt experience works equally well for breakfast meetings, family lunches, date nights, cocktails, and meaningful celebrations.
+            </p>
+
+            <div class="mt-10 grid gap-4 sm:grid-cols-3">
+              <article class="rounded-xl border bg-card p-5 shadow-sm">
+                <i data-lucide="wheat" class="h-5 w-5 text-accent"></i>
+                <h3 class="mt-4 font-semibold">Handcrafted</h3>
+                <p class="mt-2 text-sm leading-6 text-muted-foreground">Pasta, pizza, and Italian favorites presented with thoughtful detail.</p>
+              </article>
+              <article class="rounded-xl border bg-card p-5 shadow-sm">
+                <i data-lucide="sparkles" class="h-5 w-5 text-accent"></i>
+                <h3 class="mt-4 font-semibold">Refined</h3>
+                <p class="mt-2 text-sm leading-6 text-muted-foreground">Polished service and a comfortable setting that never feels overly formal.</p>
+              </article>
+              <article class="rounded-xl border bg-card p-5 shadow-sm">
+                <i data-lucide="users" class="h-5 w-5 text-accent"></i>
+                <h3 class="mt-4 font-semibold">Welcoming</h3>
+                <p class="mt-2 text-sm leading-6 text-muted-foreground">Designed for shared meals, business gatherings, and special occasions.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="menu" class="border-y bg-secondary/35 py-24 sm:py-32">
+        <div class="mx-auto max-w-7xl px-5 lg:px-8">
+          <div class="flex flex-col justify-between gap-7 lg:flex-row lg:items-end">
+            <div>
+              <p class="section-kicker text-xs font-semibold uppercase text-accent">Menu highlights</p>
+              <h2 class="mt-4 max-w-3xl font-display text-5xl font-semibold leading-none tracking-[-0.03em] sm:text-6xl">
+                From the first antipasto to the final espresso.
+              </h2>
+            </div>
+            <p class="max-w-xl text-sm leading-7 text-muted-foreground">
+              This private concept uses representative categories only. Final dishes, descriptions, availability, and prices should be supplied and approved by Tartufo Ristorante.
+            </p>
+          </div>
+
+          <div class="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
+            <article class="group overflow-hidden rounded-2xl border bg-card shadow-sm transition hover:-translate-y-1 hover:shadow-2xl">
+              <div class="overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?auto=format&fit=crop&w=1000&q=85" alt="Italian pasta" class="aspect-[4/3] w-full object-cover transition duration-700 group-hover:scale-105" />
+              </div>
+              <div class="p-6">
+                <p class="text-xs uppercase tracking-[0.22em] text-accent">01</p>
+                <h3 class="mt-3 font-display text-3xl font-semibold">Handcrafted Pasta</h3>
+                <p class="mt-3 text-sm leading-6 text-muted-foreground">Comforting classics and signature pasta dishes with elegant, table-ready presentation.</p>
+              </div>
+            </article>
+
+            <article class="group overflow-hidden rounded-2xl border bg-card shadow-sm transition hover:-translate-y-1 hover:shadow-2xl">
+              <div class="overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=1000&q=85" alt="Italian pizza" class="aspect-[4/3] w-full object-cover transition duration-700 group-hover:scale-105" />
+              </div>
+              <div class="p-6">
+                <p class="text-xs uppercase tracking-[0.22em] text-accent">02</p>
+                <h3 class="mt-3 font-display text-3xl font-semibold">Artisanal Pizza</h3>
+                <p class="mt-3 text-sm leading-6 text-muted-foreground">Italian-inspired pizzas prepared for sharing, casual lunches, and relaxed evenings.</p>
+              </div>
+            </article>
+
+            <article class="group overflow-hidden rounded-2xl border bg-card shadow-sm transition hover:-translate-y-1 hover:shadow-2xl">
+              <div class="overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1000&q=85" alt="Italian main course" class="aspect-[4/3] w-full object-cover transition duration-700 group-hover:scale-105" />
+              </div>
+              <div class="p-6">
+                <p class="text-xs uppercase tracking-[0.22em] text-accent">03</p>
+                <h3 class="mt-3 font-display text-3xl font-semibold">Italian Mains</h3>
+                <p class="mt-3 text-sm leading-6 text-muted-foreground">Hearty specialties and premium ingredients suited to intimate and group dining.</p>
+              </div>
+            </article>
+
+            <article class="group overflow-hidden rounded-2xl border bg-card shadow-sm transition hover:-translate-y-1 hover:shadow-2xl">
+              <div class="overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&w=1000&q=85" alt="Tiramisu dessert" class="aspect-[4/3] w-full object-cover transition duration-700 group-hover:scale-105" />
+              </div>
+              <div class="p-6">
+                <p class="text-xs uppercase tracking-[0.22em] text-accent">04</p>
+                <h3 class="mt-3 font-display text-3xl font-semibold">Dolci &amp; Drinks</h3>
+                <p class="mt-3 text-sm leading-6 text-muted-foreground">Italian desserts, coffee, wine, and cocktails to complete the experience.</p>
+              </div>
+            </article>
+          </div>
+
+          <div class="mt-10 flex justify-center">
+            <a
+              id="menu-link"
+              href="#"
+              target="_blank"
+              rel="noreferrer"
+              class="inline-flex h-11 items-center justify-center rounded-md border border-accent/40 bg-accent/10 px-5 text-sm font-semibold text-accent transition hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              View Current Official Menu
+              <i data-lucide="external-link" class="ml-2 h-4 w-4"></i>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="relative overflow-hidden py-24 sm:py-32">
+        <div class="absolute inset-0 -z-10">
+          <img
+            src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&fit=crop&w=2200&q=85"
+            alt="Pasta being finished at the table"
+            class="h-full w-full object-cover opacity-30"
+          />
+          <div class="absolute inset-0 bg-gradient-to-r from-background via-background/90 to-background/45"></div>
+        </div>
+        <div class="mx-auto max-w-7xl px-5 lg:px-8">
+          <div class="max-w-3xl">
+            <p class="section-kicker text-xs font-semibold uppercase text-accent">Tableside moments</p>
+            <h2 class="mt-4 font-display text-5xl font-semibold leading-none tracking-[-0.03em] sm:text-7xl">
+              Crafted at the table. Remembered beyond it.
+            </h2>
+            <p class="mt-7 max-w-2xl text-base leading-8 text-foreground/70 sm:text-lg">
+              The proposed site gives Tartufo’s most visual dining moments—pasta, pizza, desserts, and service—the space they deserve, helping visitors feel the experience before they arrive.
+            </p>
+            <div class="mt-9 h-px w-52 gold-line"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="events" class="py-24 sm:py-32">
+        <div class="mx-auto grid max-w-7xl gap-8 px-5 lg:grid-cols-[1.05fr_.95fr] lg:px-8">
+          <div class="rounded-2xl border bg-card p-8 sm:p-12">
+            <p class="section-kicker text-xs font-semibold uppercase text-accent">Private dining &amp; catering</p>
+            <h2 class="mt-4 max-w-2xl font-display text-5xl font-semibold leading-none tracking-[-0.03em] sm:text-6xl">
+              Celebrate with unmistakable Italian warmth.
+            </h2>
+            <p class="mt-7 max-w-2xl text-base leading-8 text-muted-foreground">
+              Present the Greenbelt branch for intimate celebrations, VIP gatherings, business dinners, full-store private events, and catering inquiries—without publishing unverified capacities, rates, or availability.
+            </p>
+
+            <div class="mt-9 grid gap-4 sm:grid-cols-2">
+              <div class="rounded-xl border bg-background/50 p-5">
+                <i data-lucide="party-popper" class="h-5 w-5 text-accent"></i>
+                <h3 class="mt-4 font-semibold">Celebrations</h3>
+                <p class="mt-2 text-sm leading-6 text-muted-foreground">A warm setting for birthdays, anniversaries, family gatherings, and milestones.</p>
+              </div>
+              <div class="rounded-xl border bg-background/50 p-5">
+                <i data-lucide="briefcase-business" class="h-5 w-5 text-accent"></i>
+                <h3 class="mt-4 font-semibold">Business &amp; catering</h3>
+                <p class="mt-2 text-sm leading-6 text-muted-foreground">Private dinners, corporate events, and restaurant-quality catering support.</p>
+              </div>
+            </div>
+
+            <div class="mt-9 flex flex-col gap-3 sm:flex-row">
+              <a id="event-email-link" href="#" class="inline-flex h-11 items-center justify-center rounded-md bg-primary px-5 text-sm font-semibold text-primary-foreground transition hover:bg-primary/90">
+                Plan an Event
+              </a>
+              <a id="event-phone-link" href="#" class="inline-flex h-11 items-center justify-center rounded-md border px-5 text-sm font-semibold transition hover:bg-white/5">
+                Call Greenbelt
+              </a>
+            </div>
+          </div>
+
+          <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-1">
+            <img src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1200&q=85" alt="Private dining table" class="h-full min-h-[260px] w-full rounded-2xl border border-white/10 object-cover" />
+            <div class="rounded-2xl border bg-secondary/35 p-7">
+              <div class="flex items-center justify-between">
+                <span class="text-xs uppercase tracking-[0.22em] text-accent">Proposal opportunity</span>
+                <i data-lucide="arrow-up-right" class="h-5 w-5 text-accent"></i>
+              </div>
+              <p class="mt-5 font-display text-3xl font-semibold">Turn private dining and catering into clear, high-value inquiry paths.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="border-y bg-muted/30 py-24 sm:py-32">
+        <div class="mx-auto max-w-7xl px-5 lg:px-8">
+          <div class="mb-10 flex items-end justify-between gap-6">
+            <div>
+              <p class="section-kicker text-xs font-semibold uppercase text-accent">Atmosphere</p>
+              <h2 class="mt-4 font-display text-5xl font-semibold leading-none tracking-[-0.03em] sm:text-6xl">La dolce vita, in frames.</h2>
+            </div>
+            <p class="hidden max-w-md text-sm leading-7 text-muted-foreground lg:block">Replace these concept images with approved Greenbelt-specific photography before publication.</p>
+          </div>
+
+          <div class="grid auto-rows-[210px] grid-cols-2 gap-4 md:grid-cols-4">
+            <img src="https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?auto=format&fit=crop&w=1000&q=85" alt="Restaurant interior" class="col-span-2 row-span-2 h-full w-full rounded-2xl object-cover" />
+            <img src="https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?auto=format&fit=crop&w=800&q=85" alt="Pasta dish" class="h-full w-full rounded-2xl object-cover" />
+            <img src="https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=800&q=85" alt="Italian cocktail" class="h-full w-full rounded-2xl object-cover" />
+            <img src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=800&q=85" alt="Pizza" class="h-full w-full rounded-2xl object-cover" />
+            <img src="https://images.unsplash.com/photo-1551183053-bf91a1d81141?auto=format&fit=crop&w=800&q=85" alt="Chef plating pasta" class="h-full w-full rounded-2xl object-cover" />
+          </div>
+        </div>
+      </section>
+
+      <section id="visit" class="py-24 sm:py-32">
+        <div class="mx-auto max-w-7xl px-5 lg:px-8">
+          <div class="grid overflow-hidden rounded-2xl border bg-card lg:grid-cols-[.9fr_1.1fr]">
+            <div class="p-8 sm:p-12 lg:p-14">
+              <p class="section-kicker text-xs font-semibold uppercase text-accent">Visit Tartufo Greenbelt</p>
+              <h2 class="mt-4 font-display text-5xl font-semibold leading-none tracking-[-0.03em]">Your table in Italy, at the heart of Makati.</h2>
+
+              <div class="mt-9 space-y-6">
+                <div class="flex gap-4">
+                  <span class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-accent/10 text-accent"><i data-lucide="map-pin" class="h-5 w-5"></i></span>
+                  <div>
+                    <p class="font-semibold">Greenbelt 5, Makati</p>
+                    <p id="business-address" class="mt-1 text-sm leading-6 text-muted-foreground"></p>
+                  </div>
+                </div>
+                <div class="flex gap-4">
+                  <span class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-accent/10 text-accent"><i data-lucide="phone" class="h-5 w-5"></i></span>
+                  <div>
+                    <p class="font-semibold">Reservations &amp; inquiries</p>
+                    <a id="business-phone" class="mt-1 block text-sm text-muted-foreground hover:text-foreground" href="#"></a>
+                    <a id="business-email" class="mt-1 block text-sm text-muted-foreground hover:text-foreground" href="#"></a>
+                  </div>
+                </div>
+                <div class="flex gap-4">
+                  <span class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-accent/10 text-accent"><i data-lucide="clock-3" class="h-5 w-5"></i></span>
+                  <div>
+                    <p class="font-semibold">Opening hours</p>
+                    <p class="mt-1 text-sm leading-6 text-muted-foreground">Public listings currently differ. Confirm the latest Greenbelt hours before publication.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mt-9 flex flex-col gap-3 sm:flex-row">
+                <a id="maps-link" target="_blank" rel="noreferrer" class="inline-flex h-11 items-center justify-center rounded-md bg-primary px-5 text-sm font-semibold text-primary-foreground transition hover:bg-primary/90" href="#">
+                  Get Directions
+                  <i data-lucide="navigation" class="ml-2 h-4 w-4"></i>
+                </a>
+                <a id="visit-reserve-link" target="_blank" rel="noreferrer" href="#" class="inline-flex h-11 items-center justify-center rounded-md border px-5 text-sm font-semibold transition hover:bg-white/5">Reserve Online</a>
+              </div>
+            </div>
+
+            <div class="relative min-h-[420px] overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=1400&q=85" alt="Warm restaurant exterior" class="absolute inset-0 h-full w-full object-cover" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent"></div>
+              <div class="absolute bottom-6 left-6 right-6 rounded-xl border border-white/15 bg-black/45 p-5 backdrop-blur-md">
+                <p class="text-xs uppercase tracking-[0.22em] text-accent">Private sales prototype</p>
+                <p class="mt-2 text-sm leading-6 text-white/75">This website concept is not presented as the official Tartufo Ristorante website. Final logo assets, photography, menus, promotions, branch hours, and copy require owner approval.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="border-t bg-black/20">
+      <div class="mx-auto flex max-w-7xl flex-col gap-6 px-5 py-10 sm:flex-row sm:items-center sm:justify-between lg:px-8">
+        <div class="flex items-center gap-3">
+          <span class="grid h-10 w-10 place-items-center rounded-full border border-accent/50 bg-accent/10 font-display text-accent">TR</span>
+          <div>
+            <p class="wordmark font-display text-lg font-semibold">TARTUFO</p>
+            <p class="text-xs text-muted-foreground">Greenbelt private website concept</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-5 text-sm text-muted-foreground">
+          <a id="instagram-link" href="#" target="_blank" rel="noreferrer" class="transition hover:text-foreground">Instagram</a>
+          <a id="facebook-link" href="#" target="_blank" rel="noreferrer" class="transition hover:text-foreground">Facebook</a>
+          <a href="#home" class="transition hover:text-foreground">Back to top</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+      const business = {
+        name: "Tartufo Ristorante",
+        branch: "Greenbelt 5",
+        phoneDisplay: "+63 917 118 8919",
+        phoneHref: "+639171188919",
+        email: "tartufo@gnp.ph",
+        address: "Ground Floor, Greenbelt 5, Ayala Center, Makati City, 1228 Metro Manila",
+        mapsUrl:
+          "https://www.google.com/maps/search/?api=1&query=Tartufo%20Ristorante%20Greenbelt%205%20Makati",
+        reservationUrl:
+          "https://www.opentable.com/r/tartufo-ristorante-greenbelt-makati-makati-city",
+        menuUrl: "https://tartufo.gnp.ph/",
+        instagramUrl: "https://www.instagram.com/tartuforistorante_/",
+        facebookUrl: "https://www.facebook.com/tartuforistorante/",
+      };
+
+      document.getElementById("business-address").textContent = business.address;
+
+      const phone = document.getElementById("business-phone");
+      phone.textContent = business.phoneDisplay;
+      phone.href = `tel:${business.phoneHref}`;
+
+      const email = document.getElementById("business-email");
+      email.textContent = business.email;
+      email.href = `mailto:${business.email}`;
+
+      document.getElementById("maps-link").href = business.mapsUrl;
+      document.getElementById("menu-link").href = business.menuUrl;
+      document.getElementById("instagram-link").href = business.instagramUrl;
+      document.getElementById("facebook-link").href = business.facebookUrl;
+      document.getElementById("event-phone-link").href = `tel:${business.phoneHref}`;
+      document.getElementById("event-email-link").href = `mailto:${business.email}?subject=Private%20Dining%20Inquiry%20-%20Tartufo%20Greenbelt`;
+
+      ["header-reserve-link", "hero-reserve-link", "visit-reserve-link"].forEach((id) => {
+        document.getElementById(id).href = business.reservationUrl;
+      });
+
+      lucide.createIcons();
+    </script>
+  </body>
+</html>
